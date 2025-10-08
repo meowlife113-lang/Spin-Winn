@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin & Win | Guaranteed Prize</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #0f172a);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Top ad section */
+    .top-ad-banner {
+      margin-bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ff6ec4, #7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    .divider {
+      width: 150px;
+      height: 4px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff6ec4, #7873f5);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+
+    .arrow-down {
+      width: 0;
+      height: 0;
+      margin-top: 10px;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 12px solid #7873f5;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(5px); opacity: 0.6; }
+    }
+
+    .wheel-container {
+      position: relative;
+      margin-top: 30px;
+      width: 280px;
+      height: 280px;
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 6s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+    }
+
+    .center-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .spin-btn {
+      margin-top: 25px;
+      padding: 12px 30px;
+      border: none;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(0, 114, 255, 0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .spin-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 114, 255, 0.8);
+    }
+
+    .result {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    form {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 90%;
+      max-width: 300px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-align: center;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    .whatsapp-share {
+      margin-top: 10px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(90deg, #25D366, #128C7E);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .whatsapp-share:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(37, 211, 102, 0.8);
+    }
+
+    .claim-note {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #ddd;
+      line-height: 1.4;
+    }
+
+    .success {
+      margin-top: 20px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    /* Bottom Banner ad section */
+    .ad-banner {
+      margin-top: 40px;
+      width: 468px;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 Top Ad Starts Here -->
+  <div class="top-ad-banner">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '8cbed3169f39cf38d2ec3e5f9766c962',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/8cbed3169f39cf38d2ec3e5f9766c962/invoke.js"></script>
+  </div>
+  <!-- 🔹 Top Ad Ends Here -->
+
+  <h1>Spin the Wheel & Win a Guaranteed Prize!</h1>
+  <div class="divider"></div>
+  <div class="arrow-down"></div>
+
+  <div class="wheel-container">
+    <img src="spin.png" alt="Spin Wheel" class="wheel" id="wheel">
+    <img src="button.png" alt="Center Button" class="center-button">
+  </div>
+
+  <button class="spin-btn" id="spinBtn">SPIN NOW</button>
+
+  <div class="result" id="result"></div>
+
+  <form id="claimForm" style="display:none;">
+    <input type="text" id="userName" placeholder="Enter Your Name" required>
+    <input type="tel" id="userMobile" placeholder="Enter Mobile Number" required>
+    <button type="button" class="whatsapp-share" id="shareBtn">Share on WhatsApp</button>
+    <p class="claim-note">To claim your prize, please fill in your details and share this page with 10 WhatsApp friends.</p>
+  </form>
+
+  <p id="successMsg" class="success"></p>
+
+  <!-- 🔹 Bottom Banner Ad Starts Here -->
+  <div class="ad-banner">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '8cbed3169f39cf38d2ec3e5f9766c962',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/8cbed3169f39cf38d2ec3e5f9766c962/invoke.js"></script>
+  </div>
+  <!-- 🔹 Bottom Banner Ad Ends Here -->
+
+  <script>
+    const spinBtn = document.getElementById('spinBtn');
+    const wheel = document.getElementById('wheel');
+    const result = document.getElementById('result');
+    const form = document.getElementById('claimForm');
+    const shareBtn = document.getElementById('shareBtn');
+    const successMsg = document.getElementById('successMsg');
+
+    const prizes = [
+      "₹100 PayTM Cash", "Movie Ticket", "iPhone 14", "Samsung TV", 
+      "Smartwatch", "Bluetooth Speaker", "AirPods", 
+      "Amazon Voucher ₹50", "Free Coffee Coupon", 
+      "20% Discount Voucher", "Surprise Gift Box"
+    ];
+
+    let isSpinning = false;
+
+    spinBtn.addEventListener('click', () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      result.textContent = "";
+      form.style.display = "none";
+      successMsg.textContent = "";
+
+      const randomPrize = prizes[Math.floor(Math.random() * prizes.length)];
+      const prizeIndex = prizes.indexOf(randomPrize);
+      const slice = 360 / 12; // Assuming 12 slices on the wheel image
+      const extraRotation = 360 * 5;
+      const stopAngle = 360 - (prizeIndex * slice + slice / 2);
+      const finalRotation = extraRotation + stopAngle + (Math.random() * 5 - 2.5);
+
+      wheel.style.transform = `rotate(${finalRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        result.innerHTML = `🎉 Congratulations! You won <b>${randomPrize}</b>`;
+        form.style.display = "flex";
+        launchConfetti();
+      }, 6000);
+    });
+
+    shareBtn.addEventListener('click', () => {
+      const name = document.getElementById('userName').value.trim();
+      const mobile = document.getElementById('userMobile').value.trim();
+
+      if (!name || !mobile) {
+        alert("Please enter your name and mobile number before sharing.");
+        return;
+      }
+
+      const prizeText = result.textContent.replace("🎉 Congratulations! You won ", "").trim();
+      // Replace with your actual URL
+      const shareMessage = `🎉 I just won ${prizeText} on Spin & Win! 😍\nTry your luck too 👉 https://your-website-url.com\n— ${name}`;
+
+      const url = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+      window.open(url, "_blank");
+
+      shareBtn.disabled = true;
+      shareBtn.textContent = "Shared ✅";
+      successMsg.textContent = "✅ Your prize claim has been submitted successfully! We’ll contact you soon.";
+    });
+
+    function launchConfetti() {
+      const duration = 2000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+  </script>
+
+</body>
+</html> 
+
+<script type="text/javascript">
+	atOptions = {
+		'key' : '8cbed3169f39cf38d2ec3e5f9766c962',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/8cbed3169f39cf38d2ec3e5f9766c962/invoke.js"></script>
